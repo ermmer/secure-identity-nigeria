@@ -1228,6 +1228,7 @@ export type Database = {
     }
     Functions: {
       can_read_audit: { Args: { _user_id: string }; Returns: boolean }
+      generate_nssn: { Args: { _region_code: string }; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1236,6 +1237,79 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      issue_nssn: {
+        Args: { _application_id: string }
+        Returns: {
+          application_id: string | null
+          card_expires_at: string | null
+          card_issued_at: string | null
+          check_digit: string
+          created_at: string
+          generation_process: string
+          id: string
+          is_active: boolean
+          issued_at: string
+          issued_by: string | null
+          issuing_centre_id: string | null
+          nssn: string
+          person_id: string
+          region_code: string
+          verification_token: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "social_security_numbers"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      nssn_check_digit: { Args: { _body: string }; Returns: string }
+      nssn_is_valid: { Args: { _nssn: string }; Returns: boolean }
+      review_application: {
+        Args: {
+          _application_id: string
+          _decision: Database["public"]["Enums"]["review_decision"]
+          _mfa_confirmed: boolean
+          _reason: string
+        }
+        Returns: {
+          applicant_type: Database["public"]["Enums"]["applicant_type"]
+          centre_id: string | null
+          consent_acknowledged: boolean
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          duplicate_risk_band: Database["public"]["Enums"]["risk_band"]
+          duplicate_risk_score: number
+          id: string
+          notes: string | null
+          person_id: string
+          reference_number: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["application_status"]
+          submitted_at: string | null
+          submitted_by: string | null
+          updated_at: string
+          updated_by: string | null
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "registration_applications"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      score_duplicates: {
+        Args: { _application_id: string }
+        Returns: {
+          band: Database["public"]["Enums"]["risk_band"]
+          matched_attributes: Json
+          matched_person_id: string
+          score: number
+        }[]
+      }
     }
     Enums: {
       account_status: "pending" | "active" | "suspended" | "locked" | "deleted"
