@@ -39,7 +39,8 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 function maskNssn(nssn: string) {
   const parts = nssn.split("-");
   if (parts.length !== 5) return "••••";
-  return `${parts[0]}-${parts[1]}-${parts[2]}-••••${parts[3].slice(-2)}-${parts[4]}`;
+  const body = parts[3] ?? "";
+  return `${parts[0]}-${parts[1]}-${parts[2]}-••••${body.slice(-2)}-${parts[4]}`;
 }
 
 function useStaffStats() {
