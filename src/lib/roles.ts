@@ -41,6 +41,8 @@ export interface NavItem {
   label: string;
   icon: LucideIcon;
   roles: AppRole[];
+  /** false while the screen is still scheduled for a later phase */
+  ready?: boolean;
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -49,6 +51,7 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Dashboard",
     icon: LayoutDashboard,
     roles: ["super_admin", "registration_officer", "verification_officer", "security_auditor", "citizen"],
+    ready: true,
   },
   { to: "/registrations", label: "Registrations", icon: UserPlus, roles: ["super_admin", "registration_officer"] },
   { to: "/review", label: "Review queue", icon: ShieldCheck, roles: ["super_admin", "verification_officer"] },
