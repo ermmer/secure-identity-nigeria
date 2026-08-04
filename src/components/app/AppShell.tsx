@@ -68,6 +68,19 @@ export function AppShell({
 
           <nav className="flex-1 space-y-1 overflow-y-auto p-3">
             {items.map((item) => {
+              if (!item.ready) {
+                return (
+                  <span
+                    key={item.to}
+                    title="Available in the next build phase"
+                    className="flex cursor-not-allowed items-center gap-3 rounded-md px-3 py-2 text-sm opacity-45"
+                  >
+                    <item.icon className="h-4 w-4 shrink-0" />
+                    {item.label}
+                    <span className="ml-auto text-[0.6rem] uppercase tracking-wide">soon</span>
+                  </span>
+                );
+              }
               const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
               return (
                 <Link
